@@ -1,46 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Practical Math Worksheets creates customizable, printable math worksheets for Grades 1–8 with answer keys and PDF export.">
 <title>Practical Math Worksheets</title>
 <style>
 :root{--bg:#f6f8fc;--card:#fff;--text:#172033;--muted:#64748b;--primary:#2457d6;--line:#e5eaf2}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
-.wrap{width:min(1040px,calc(100% - 36px));margin:auto}header{padding:26px 0;background:#fff;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;font-size:1.15rem}.hero{padding:86px 0 62px;text-align:center}
-h1{font-size:clamp(2.3rem,7vw,4.5rem);line-height:1.05;margin:0 auto 22px;max-width:900px}.lead{max-width:720px;margin:0 auto 32px;font-size:1.15rem;color:var(--muted)}
-.stores,.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.btn{display:inline-block;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--text)}
+.wrap{width:min(1040px,calc(100% - 36px));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}
+.top{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;font-size:1.15rem}
+.lang{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font:inherit}
+.hero{padding:86px 0 62px;text-align:center}h1{font-size:clamp(2.3rem,7vw,4.5rem);line-height:1.05;margin:0 auto 22px;max-width:900px}
+.lead{max-width:760px;margin:0 auto 32px;font-size:1.15rem;color:var(--muted)}.stores,.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--text)}
 .btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}section{padding:42px 0}h2{text-align:center;font-size:2rem;margin:0 0 26px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);padding:26px;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 25px rgba(23,32,51,.05)}
 .card h3{margin-top:0}.card p{color:var(--muted);margin-bottom:0}.legal{text-align:center;background:#fff;border-block:1px solid var(--line)}
 .legal a,footer a{color:var(--primary)}footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.95rem}
-@media(max-width:760px){.hero{padding-top:58px}.grid{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{padding-top:58px}.grid{grid-template-columns:1fr}.top{align-items:center}.brand{font-size:1rem}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">Practical Math Worksheets</div></div></header>
+<header><div class="wrap top">
+<div class="brand">Practical Math Worksheets</div>
+<select id="language" class="lang" aria-label="Language">
+<option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option>
+<option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option>
+</select>
+</div></header>
+
 <main>
 <section class="hero"><div class="wrap">
-<h1>Printable Math Worksheets for Grades 1–8</h1>
-<p class="lead">Create fresh, customizable math worksheets in seconds. Generate printable PDFs, view answer keys, and prepare practice materials for the classroom, home, or homeschool learning.</p>
-<div class="stores">
-<a class="btn primary" href="https://apps.apple.com/tr/app/practical-math-worksheets/id6792664484?l=tr" rel="noopener">Download on the App Store</a>
-<a class="btn" href="https://play.google.com/store/apps/details?id=com.practicalmath.worksheets&amp;hl=en" rel="noopener">Get it on Google Play</a>
+<h1 id="heroTitle"></h1><p class="lead" id="heroText"></p>
+<div class="stores"><a id="appStore" class="btn primary" href="https://apps.apple.com/tr/app/practical-math-worksheets/id6792664484?l=tr" rel="noopener"></a>
+<a id="playStore" class="btn" href="https://play.google.com/store/apps/details?id=com.practicalmath.worksheets&hl=en" rel="noopener"></a></div>
+</div></section>
+<section><div class="wrap"><h2 id="audience"></h2><div class="grid">
+<article class="card"><h3 id="h1"></h3><p id="p1"></p></article>
+<article class="card"><h3 id="h2"></h3><p id="p2"></p></article>
+<article class="card"><h3 id="h3"></h3><p id="p3"></p></article>
+<article class="card"><h3 id="h4"></h3><p id="p4"></p></article>
+<article class="card"><h3 id="h5"></h3><p id="p5"></p></article>
+<article class="card"><h3 id="h6"></h3><p id="p6"></p></article>
 </div></div></section>
-<section><div class="wrap"><h2>Made for Teachers and Families</h2><div class="grid">
-<article class="card"><h3>Grades 1–8</h3><p>Practice a wide range of math topics with dynamically generated questions for different grade levels.</p></article>
-<article class="card"><h3>Customizable Worksheets</h3><p>Adjust available options such as question count, difficulty, number ranges, and page layout.</p></article>
-<article class="card"><h3>PDF &amp; Answer Keys</h3><p>Preview worksheets, check answer keys, and create clean PDF files ready to print or share.</p></article>
-<article class="card"><h3>Fresh Questions</h3><p>Generate new sets of questions whenever you need additional practice material.</p></article>
-<article class="card"><h3>Works Offline</h3><p>Worksheet generation is performed locally, so core worksheet creation does not require an account.</p></article>
-<article class="card"><h3>Multilingual</h3><p>The app interface supports English, Turkish, German, French, Spanish, Italian, and Portuguese.</p></article>
-</div></div></section>
-<section class="legal"><div class="wrap"><h2>Legal &amp; Support</h2><div class="links">
-<a href="https://ttoraman.github.io/practical-math-worksheets-legal/en/privacy.html">Privacy Policy</a>
-<a href="https://ttoraman.github.io/practical-math-worksheets-legal/en/terms.html">Terms of Use</a>
-<a href="mailto:practicalmath2026@gmail.com">Contact Support</a>
+<section class="legal"><div class="wrap"><h2 id="legalTitle"></h2><div class="links">
+<a id="privacy"></a><a id="terms"></a><a id="contact" href="mailto:practicalmath2026@gmail.com"></a>
 </div></div></section>
 </main>
 <footer><div class="wrap">© 2026 Practical Math Worksheets · <a href="mailto:practicalmath2026@gmail.com">practicalmath2026@gmail.com</a></div></footer>
+
+<script>
+const T={
+en:["Printable Math Worksheets for Grades 1–8","Create fresh, customizable math worksheets in seconds. Generate printable PDFs, view answer keys, and prepare practice materials for the classroom, home, or homeschool learning.","Download on the App Store","Get it on Google Play","Made for Teachers and Families","Grades 1–8","Practice a wide range of math topics with dynamically generated questions for different grade levels.","Customizable Worksheets","Adjust available options such as question count, difficulty, number ranges, and page layout.","PDF & Answer Keys","Preview worksheets, check answer keys, and create clean PDF files ready to print or share.","Fresh Questions","Generate new sets of questions whenever you need additional practice material.","Works Offline","Worksheet generation is performed locally, so core worksheet creation does not require an account.","Multilingual","The app interface supports English, Turkish, German, French, Spanish, Italian, and Portuguese.","Legal & Support","Privacy Policy","Terms of Use","Contact Support"],
+tr:["1–8. Sınıflar için Yazdırılabilir Matematik Çalışma Kağıtları","Saniyeler içinde yeni ve özelleştirilebilir matematik çalışma kağıtları oluşturun. PDF hazırlayın, cevap anahtarlarını görüntüleyin ve sınıf, ev veya evde eğitim için alıştırma materyalleri hazırlayın.","App Store'dan İndir","Google Play'den İndir","Öğretmenler ve Aileler için","1–8. Sınıflar","Farklı sınıf seviyeleri için dinamik olarak oluşturulan sorularla çok çeşitli matematik konularında alıştırma yapın.","Özelleştirilebilir Çalışma Kağıtları","Soru sayısı, zorluk, sayı aralıkları ve sayfa düzeni gibi kullanılabilir seçenekleri ayarlayın.","PDF ve Cevap Anahtarları","Çalışma kağıtlarını önizleyin, cevap anahtarlarını kontrol edin ve yazdırmaya veya paylaşmaya hazır PDF dosyaları oluşturun.","Yeni Sorular","Daha fazla alıştırma gerektiğinde yeni soru setleri oluşturun.","Çevrimdışı Çalışır","Çalışma kağıdı oluşturma cihazda yerel olarak gerçekleştirilir ve temel kullanım için hesap gerekmez.","Çok Dilli","Uygulama arayüzü Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve Portekizce destekler.","Yasal Bilgiler ve Destek","Gizlilik Politikası","Kullanım Şartları","Destek ile İletişim"],
+de:["Druckbare Mathe-Arbeitsblätter für die Klassen 1–8","Erstellen Sie in Sekunden neue, anpassbare Mathe-Arbeitsblätter. Erzeugen Sie PDFs, sehen Sie Lösungsblätter an und bereiten Sie Übungsmaterial für Schule und Zuhause vor.","Im App Store laden","Bei Google Play herunterladen","Für Lehrkräfte und Familien","Klassen 1–8","Üben Sie zahlreiche Mathematikthemen mit dynamisch generierten Aufgaben für verschiedene Klassenstufen.","Anpassbare Arbeitsblätter","Passen Sie verfügbare Optionen wie Aufgabenanzahl, Schwierigkeitsgrad, Zahlenbereiche und Seitenlayout an.","PDF & Lösungsblätter","Zeigen Sie Arbeitsblätter in der Vorschau an, prüfen Sie Lösungen und erstellen Sie druck- oder teilbare PDFs.","Neue Aufgaben","Erstellen Sie jederzeit neue Aufgabensätze für zusätzliche Übungen.","Offline nutzbar","Die Arbeitsblätter werden lokal auf dem Gerät erstellt; für die grundlegende Nutzung ist kein Konto erforderlich.","Mehrsprachig","Die App unterstützt Englisch, Türkisch, Deutsch, Französisch, Spanisch, Italienisch und Portugiesisch.","Rechtliches & Support","Datenschutzerklärung","Nutzungsbedingungen","Support kontaktieren"],
+fr:["Fiches de mathématiques imprimables pour les classes 1 à 8","Créez en quelques secondes de nouvelles fiches de mathématiques personnalisables. Générez des PDF, consultez les corrigés et préparez des exercices pour la classe ou la maison.","Télécharger sur l’App Store","Disponible sur Google Play","Pour les enseignants et les familles","Classes 1 à 8","Entraînez-vous sur de nombreux sujets de mathématiques avec des questions générées dynamiquement selon le niveau.","Fiches personnalisables","Ajustez les options disponibles comme le nombre de questions, la difficulté, les plages de nombres et la mise en page.","PDF et corrigés","Prévisualisez les fiches, vérifiez les réponses et créez des PDF prêts à imprimer ou à partager.","Nouvelles questions","Générez de nouvelles séries de questions chaque fois que vous avez besoin de plus d’exercices.","Fonctionne hors ligne","La génération des fiches s’effectue localement sur l’appareil et l’utilisation de base ne nécessite pas de compte.","Multilingue","L’interface est disponible en anglais, turc, allemand, français, espagnol, italien et portugais.","Mentions légales et assistance","Politique de confidentialité","Conditions d’utilisation","Contacter l’assistance"],
+es:["Hojas de matemáticas imprimibles para 1.º–8.º grado","Crea en segundos nuevas hojas de matemáticas personalizables. Genera PDF, consulta las respuestas y prepara material de práctica para clase, casa o educación en el hogar.","Descargar en App Store","Disponible en Google Play","Para docentes y familias","Grados 1–8","Practica numerosos temas de matemáticas con preguntas generadas dinámicamente para distintos niveles.","Hojas personalizables","Ajusta las opciones disponibles, como cantidad de preguntas, dificultad, rangos numéricos y diseño de página.","PDF y respuestas","Previsualiza las hojas, comprueba las respuestas y crea archivos PDF listos para imprimir o compartir.","Preguntas nuevas","Genera nuevos conjuntos de preguntas cuando necesites más práctica.","Funciona sin conexión","Las hojas se generan localmente en el dispositivo y el uso básico no requiere una cuenta.","Multilingüe","La interfaz está disponible en inglés, turco, alemán, francés, español, italiano y portugués.","Información legal y soporte","Política de privacidad","Términos de uso","Contactar con soporte"],
+it:["Schede di matematica stampabili per le classi 1–8","Crea in pochi secondi nuove schede di matematica personalizzabili. Genera PDF, consulta le soluzioni e prepara materiali di esercitazione per scuola e casa.","Scarica dall’App Store","Disponibile su Google Play","Per insegnanti e famiglie","Classi 1–8","Esercitati su numerosi argomenti di matematica con domande generate dinamicamente per diversi livelli.","Schede personalizzabili","Regola le opzioni disponibili, come numero di domande, difficoltà, intervalli numerici e layout della pagina.","PDF e soluzioni","Visualizza l’anteprima, controlla le soluzioni e crea PDF pronti da stampare o condividere.","Nuove domande","Genera nuovi gruppi di domande ogni volta che serve ulteriore esercizio.","Funziona offline","Le schede vengono generate localmente sul dispositivo e l’uso di base non richiede un account.","Multilingue","L’interfaccia supporta inglese, turco, tedesco, francese, spagnolo, italiano e portoghese.","Note legali e assistenza","Informativa sulla privacy","Termini di utilizzo","Contatta l’assistenza"],
+pt:["Fichas de matemática imprimíveis para os anos 1–8","Crie em segundos novas fichas de matemática personalizáveis. Gere PDFs, consulte as respostas e prepare materiais de prática para a sala de aula ou para casa.","Baixar na App Store","Disponível no Google Play","Para professores e famílias","Anos 1–8","Pratique vários tópicos de matemática com perguntas geradas dinamicamente para diferentes níveis.","Fichas personalizáveis","Ajuste as opções disponíveis, como número de perguntas, dificuldade, intervalos numéricos e layout da página.","PDF e respostas","Pré-visualize as fichas, confira as respostas e crie PDFs prontos para imprimir ou compartilhar.","Novas perguntas","Gere novos conjuntos de perguntas sempre que precisar de mais prática.","Funciona offline","As fichas são geradas localmente no dispositivo e o uso básico não exige uma conta.","Multilíngue","A interface está disponível em inglês, turco, alemão, francês, espanhol, italiano e português.","Informações legais e suporte","Política de Privacidade","Termos de Uso","Contatar o suporte"]
+};
+const legal={en:"en",tr:"tr",de:"de",fr:"fr",es:"es",it:"it",pt:"pt"};
+function setLang(l){
+ const a=T[l]||T.en, ids=["heroTitle","heroText","appStore","playStore","audience","h1","p1","h2","p2","h3","p3","h4","p4","h5","p5","h6","p6","legalTitle","privacy","terms","contact"];
+ ids.forEach((id,i)=>document.getElementById(id).textContent=a[i]);
+ document.documentElement.lang=l; document.getElementById("language").value=l;
+ document.getElementById("privacy").href=`https://ttoraman.github.io/practical-math-worksheets-legal/${legal[l]}/privacy.html`;
+ document.getElementById("terms").href=`https://ttoraman.github.io/practical-math-worksheets-legal/${legal[l]}/terms.html`;
+ document.getElementById("playStore").href=`https://play.google.com/store/apps/details?id=com.practicalmath.worksheets&hl=${l}`;
+ localStorage.setItem("pmw-lang",l);
+}
+document.getElementById("language").addEventListener("change",e=>setLang(e.target.value));
+const supported=["en","tr","de","fr","es","it","pt"];
+const saved=localStorage.getItem("pmw-lang"), browser=(navigator.language||"en").slice(0,2);
+setLang(saved&&supported.includes(saved)?saved:(supported.includes(browser)?browser:"en"));
+</script>
 </body></html>
